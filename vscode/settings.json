@@ -23,7 +23,7 @@
     },
     // Show ruler at end of line
     "editor.rulers": [
-        88
+        120
     ],
     // Hide python cache files in the explorer side bar
     "files.exclude": {
