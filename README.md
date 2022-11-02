@@ -42,6 +42,7 @@ If using `mypy` the following `mypy_path` setting under `[mypy]` will also need 
 
 ## setup.cfg and setup.py
 
+See the discussion here about [setup.cfg vs setup.py](https://towardsdatascience.com/setuptools-python-571e7d5500f2)
 
 ## Editors
 
