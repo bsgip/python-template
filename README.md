@@ -16,12 +16,12 @@ These are the standard python tools that should be used on any new Python projec
 | bandit | bandit.yml | Checks your code for security issues | https://github.com/PyCQA/bandit |
 | pytest | pytest.ini | Testing Framework | https://docs.pytest.org/ |
 
-Some tools have a configuration settings. The table above indicates in which configuration file to look for settings for that tool. For example, the flake8 settings can be found in the `[flake8]` section of setup.cfg.
+Some tools have a configuration settings. The table above indicates in which configuration file to look for settings for that tool. For example, the flake8 settings can be found in the `[flake8]` section of setup.cfg. Others can be find in pyproject.toml
 
 In order to get all the tools to work well together the chosen line length must be consistent. You will see
-a value of 88 (the Black formatter default line length) appearing in multiple places in pyproject.toml, setup.cfg and also in the editor settings, for example, settings.json for vscode.
+a value of 120 appearing in multiple places in `pyproject.toml`, `setup.cfg` and also in the editor settings, for example, settings.json for vscode.
 
-We also recommend using [mypy](http://www.mypy-lang.org/). The setup.cfg contains a default configuration and mypy can be enabled in your editors settings (see below)
+We also recommend using [mypy](http://www.mypy-lang.org/). The `pyproject.toml` contains a default configuration and mypy can be enabled in your editors settings (see below)
 
 ## .gitignore
 
@@ -35,8 +35,8 @@ If you don't want to use the `src` directory, then you will need to change the f
 
 | Config File | Setting |
 | --- | --- |
-| setup.cfg | `package_dir` setting under `[options] |
-| setup.cfg | `where` setting under `[options.packages.find]` |
+| `setup.cfg` | `package_dir` setting under `[options] |
+| `setup.cfg` | `where` setting under `[options.packages.find]` |
 
 If using `mypy` the following `mypy_path` setting under `[mypy]` will also need updating.
 
