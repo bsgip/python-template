@@ -24,6 +24,7 @@ jobs:
       - name: Coverage (source branch)
         run: |
           coverage run --data-file=.coverage-source -m pytest 
+          SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)
 
       - name: Checkout
         uses: actions/checkout@v3.1.0
@@ -37,11 +38,10 @@ jobs:
       - name: Coverage (target branch)
         run: |
           coverage run --data-file=.coverage-target -m pytest
+          TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
 
       - name: Add coverage comment
         run: |
-          SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)
-          TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
           jq -nc '{"body": "Source branch has test coverage at ${SOURCE_PERCENT}% compared to ${GITHUB_BASE_REF}\'s ${TARGET_PERCENT}% "}' | \
           curl -sL  -X POST -d @- \
             -H "Content-Type: application/json" \
