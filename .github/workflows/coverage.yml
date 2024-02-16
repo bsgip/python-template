@@ -24,7 +24,7 @@ jobs:
       - name: Coverage (source branch)
         run: |
           coverage run --data-file=.coverage-source -m pytest 
-          export SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)
+          echo "SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)" >> "$GITHUB_ENV"
 
       - name: Checkout
         uses: actions/checkout@v3.1.0
@@ -38,7 +38,7 @@ jobs:
       - name: Coverage (target branch)
         run: |
           coverage run --data-file=.coverage-target -m pytest
-          export TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
+          echo "TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)" >> "$GITHUB_ENV"
 
       - uses: actions/github-script@v7
         # env:
