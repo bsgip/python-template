@@ -24,7 +24,7 @@ jobs:
       - name: Coverage (source branch)
         run: |
           coverage run --data-file=.coverage-source -m pytest 
-          SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)
+          export SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)
 
       - name: Checkout
         uses: actions/checkout@v3.1.0
@@ -38,13 +38,13 @@ jobs:
       - name: Coverage (target branch)
         run: |
           coverage run --data-file=.coverage-target -m pytest
-          TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
+          export TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
 
       - uses: actions/github-script@v7
-        env:
-          SOURCE_PERCENT: '${{env.SOURCE_PERCENT}}'
-          TARGET_PERCENT: '${{env.TARGET_PERCENT}}'
-          GITHUB_BASE_REF: '${{env.GITHUB_BASE_REF}}'
+        # env:
+        #   SOURCE_PERCENT: '${{env.SOURCE_PERCENT}}'
+        #   TARGET_PERCENT: '${{env.TARGET_PERCENT}}'
+        #   GITHUB_BASE_REF: '${{env.GITHUB_BASE_REF}}'
         with:
           script: |
             const { SOURCE_PERCENT, TARGET_PERCENT, GITHUB_BASE_REF } = process.env
