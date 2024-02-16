@@ -40,10 +40,16 @@ jobs:
           coverage run --data-file=.coverage-target -m pytest
           TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
 
-      - name: Add coverage comment
-        run: |
-          jq -nc '{"body": "Source branch has test coverage at $SOURCE_PERCENT% compared to $GITHUB_BASE_REF $TARGET_PERCENT% "}' | \
-          curl -sL  -X POST -d @- \
-            -H "Content-Type: application/json" \
-            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments"
+      - uses: actions/github-script@v7
+        env:
+          SOURCE_PERCENT=$SOURCE_PERCENT
+          TARGET_PERCENT=$TARGET_PERCENT
+        with:
+          script: |
+            const { SOURCE_PERCENT, TARGET_PERCENT, GITHUB_BASE_REF } = process.env
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: 'Source branch has test coverage at ${SOURCE_PERCENT}% compared to ${GITHUB_BASE_REF}\'s' ${TARGET_PERCENT}%'
+            })
