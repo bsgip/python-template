@@ -34,7 +34,7 @@ description = "An example BSGIP app"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["bandit", "flake8", "mypy", "black"]
+dev = ["bandit", "flake8", "mypy", "black", "coverage"]
 docs = ["sphinx", "sphinx-click", "sphinx-markdown-builder"]
 test = ["pytest"]
 

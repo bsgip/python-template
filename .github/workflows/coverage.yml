@@ -1,0 +1,51 @@
+name: Coverage Comparison
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  # This run coverage on the target and source branches before comparing
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3.1.0
+
+      - name: Setup Python
+        uses: actions/setup-python@v4.2.0
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          pip install .[dev,test]
+
+      - name: Coverage (source branch)
+        run: |
+          coverage run -m pytest --data-file=.coverage-source
+
+      - name: Checkout
+          uses: actions/checkout@v3.1.0
+          ref: ${{ github.base_ref }}
+
+      - name: Install Dependencies
+        run: |
+          pip install .[dev,test]
+
+      - name: Coverage (target branch)
+        run: |
+          coverage run -m pytest --data-file=.coverage-target
+
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v1
+        - name: Add commit comment
+          run: |
+            SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)
+            TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
+            jq -nc '{"body": "Source branch has test coverage at ${SOURCE_PERCENT}% compared to ${GITHUB_BASE_REF}\'s ${TARGET_PERCENT}% "}' | \
+            curl -sL  -X POST -d @- \
+              -H "Content-Type: application/json" \
+              -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments"
