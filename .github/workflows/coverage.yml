@@ -23,7 +23,7 @@ jobs:
 
       - name: Coverage (source branch)
         run: |
-          coverage run -m pytest --data-file=.coverage-source
+          coverage run --data-file=.coverage-source -m pytest 
 
       - name: Checkout
         uses: actions/checkout@v3.1.0
@@ -36,7 +36,7 @@ jobs:
 
       - name: Coverage (target branch)
         run: |
-          coverage run -m pytest --data-file=.coverage-target
+          coverage run --data-file=.coverage-target -m pytest
 
       - name: Add coverage comment
         run: |
