@@ -37,16 +37,12 @@ jobs:
         run: |
           coverage run -m pytest --data-file=.coverage-target
 
-      - name: Adding Comment 
-        runs-on: ubuntu-latest
-        steps:
-          - uses: actions/checkout@v1
-          - name: Add commit comment
-            run: |
-              SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)
-              TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
-              jq -nc '{"body": "Source branch has test coverage at ${SOURCE_PERCENT}% compared to ${GITHUB_BASE_REF}\'s ${TARGET_PERCENT}% "}' | \
-              curl -sL  -X POST -d @- \
-                -H "Content-Type: application/json" \
-                -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-                "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments"
+      - name: Add coverage comment
+        run: |
+          SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source)
+          TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target)
+          jq -nc '{"body": "Source branch has test coverage at ${SOURCE_PERCENT}% compared to ${GITHUB_BASE_REF}\'s ${TARGET_PERCENT}% "}' | \
+          curl -sL  -X POST -d @- \
+            -H "Content-Type: application/json" \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments"
