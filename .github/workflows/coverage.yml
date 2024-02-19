@@ -101,7 +101,7 @@ jobs:
 
             if (file_adds.length > 0) {
               body += "\n<details>\n"
-              body += "<summary>##Coverage for new files</summary>\n\n"
+              body += "<summary><h2>Coverage for new files</h2></summary>\n\n"
               body += "| File | Details |\n"
               body += "| ---- | ------- |\n"
               body += file_adds.join("\n")
@@ -109,7 +109,7 @@ jobs:
             }
 
             body += "\n<details>\n"
-            body += "<summary>##Full Coverage Report</summary>\n\n"
+            body += "<summary><h2>Full Coverage Report</h2></summary>\n\n"
             body += "| File | Details |\n"
             body += "| ---- | ------- |\n"
             for (let [k, source_pc] of Object.entries(source)) {
