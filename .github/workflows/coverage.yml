@@ -22,9 +22,9 @@ jobs:
           pip install .[dev,test]
 
       - name: Coverage (source branch)
+        id: source_cov
         run: |
           coverage run --data-file=.coverage-source -m pytest 
-          echo "SOURCE_PERCENT=$(coverage report --format=total --data-file=.coverage-source --omit='tests/**')" >> "$GITHUB_ENV"
           echo "SOURCE_RAW=$(coverage report --data-file=.coverage-source --omit='tests/**')" >> "$GITHUB_ENV"
 
       - name: Checkout
@@ -37,15 +37,15 @@ jobs:
           pip install .[dev,test]
 
       - name: Coverage (target branch)
+        id: target_cov
         run: |
           coverage run --data-file=.coverage-target -m pytest
-          echo "TARGET_PERCENT=$(coverage report --format=total --data-file=.coverage-target --omit='tests/**')" >> "$GITHUB_ENV"
           echo "TARGET_RAW=$(coverage report --data-file=.coverage-target --omit='tests/**')" >> "$GITHUB_ENV"
 
       - uses: actions/github-script@v7
         with:
           script: |
-            const { SOURCE_PERCENT, SOURCE_RAW, TARGET_PERCENT, TARGET_RAW, GITHUB_BASE_REF, GITHUB_HEAD_REF } = process.env
+            const { SOURCE_RAW, TARGET_RAW, GITHUB_BASE_REF, GITHUB_HEAD_REF } = process.env
 
             // returns dict keyed by file name with code coverage percent integers
             function split_coverage(raw) {
@@ -79,10 +79,10 @@ jobs:
             }
 
             let body = ''
-            if (parseInt(SOURCE_PERCENT) >= parseInt(TARGET_PERCENT)) {
-              body += `✅ Code coverage on \`${GITHUB_HEAD_REF}\` is at ${SOURCE_PERCENT}% (compared to \`${GITHUB_BASE_REF}\` being at ${TARGET_PERCENT}%)\n`
+            if (source["TOTAL"] >= target["TOTAL"]) {
+              body += `✅ Code coverage on \`${GITHUB_HEAD_REF}\` is at ${source["TOTAL"]}% (compared to \`${GITHUB_BASE_REF}\` being at ${target["TOTAL"]}%)\n`
             } else {
-              body += `💔 Code coverage on \`${GITHUB_HEAD_REF}\` has reduced to ${SOURCE_PERCENT}% (compared to \`${GITHUB_BASE_REF}\` being at ${TARGET_PERCENT}%)\n`
+              body += `💔 Code coverage on \`${GITHUB_HEAD_REF}\` has reduced to ${source["TOTAL"]}% (compared to \`${GITHUB_BASE_REF}\` being at ${target["TOTAL"]}%)\n`
             }
 
             if (file_reductions.length > 0) {
