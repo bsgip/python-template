@@ -96,7 +96,7 @@ jobs:
             if (source_total_percent >= target_total_percent) {
               body += `✅ Code coverage on \`${GITHUB_HEAD_REF}\` is at ${source_total_percent}% (compared to \`${GITHUB_BASE_REF}\` being at ${target_total_percent}%)\n`
             } else {
-              body += `💔 Code coverage on \`${GITHUB_HEAD_REF}\` has reduced to ${source_total_percent}% (compared to \`${GITHUB_BASE_REF}\` being at ${target_total_percent}%)\n`
+              body += `💔 Code coverage on \`${GITHUB_HEAD_REF}\` has **reduced** to ${source_total_percent}% (compared to \`${GITHUB_BASE_REF}\` being at ${target_total_percent}%)\n`
             }
 
             if (file_reductions.length > 0) {
