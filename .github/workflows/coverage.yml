@@ -75,7 +75,8 @@ jobs:
               if (k in source) {
                 source_pc = source[k]
                 if (source_pc < target_pc) {
-                  file_reductions.push(`|\`${k}\` | ⚠️ ${target_pc}% down to ${source_pc}% |`)
+                  let diff = target_pc - source_pc
+                  file_reductions.push(`|\`${k}\` | 🔻 ${diff}% (${target_pc}% → ${source_pc}%) |`)
                 }
               }
             }
@@ -122,9 +123,10 @@ jobs:
               if (k in target) {
                 target_pc = target[k]
                 if (source_pc < target_pc) {
-                  body += `|\`${k}\` | ⚠️ ${target_pc}% to ${source_pc}% |\n`
+                  let diff = target_pc - source_pc
+                  body += `|\`${k}\` | 🔻 ${diff}% (${target_pc}% → ${source_pc}%) |\n`
                 } else {
-                  body += `|\`${k}\` | ✅ ${target_pc}% to ${source_pc}% |\n`
+                  body += `|\`${k}\` | ✅ ${target_pc}% → ${source_pc}% |\n`
                 }
               } else {
                 body += `|\`${k}\` | 🆕 ${source_pc}% |\n`
