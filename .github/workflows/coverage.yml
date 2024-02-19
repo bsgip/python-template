@@ -27,6 +27,7 @@ jobs:
           echo 'SOURCE_RAW<<EOF' >> "$GITHUB_ENV"
           coverage report --data-file=.coverage-target --omit='tests/**' >> "$GITHUB_ENV"
           echo EOF >> "$GITHUB_ENV"
+          cat "$GITHUB_ENV"
 
       - name: Checkout
         uses: actions/checkout@v3.1.0
