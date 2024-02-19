@@ -73,7 +73,7 @@ jobs:
               if (k in source) {
                 source_pc = source[k]
                 if (source_pc < target_pc) {
-                  file_reductions.push(`|\`${k}\` | ⚠️ ${source_pc}% to ${target_pc}% |`)
+                  file_reductions.push(`|\`${k}\` | ⚠️ ${target_pc} down to ${source_pc}% |`)
                 }
               }
             }
@@ -116,12 +116,12 @@ jobs:
               if (k in target) {
                 target_pc = target[k]
                 if (source_pc < target_pc) {
-                  file_adds.push(`|\`${k}\` | ⚠️ ${source_pc}% to ${target_pc}% |`)
+                  body += `|\`${k}\` | ⚠️ ${source_pc}% to ${target_pc}% |`
                 } else {
-                  file_adds.push(`|\`${k}\` | ✅ ${source_pc}% to ${target_pc}% |`)
+                  body += `|\`${k}\` | ✅ ${source_pc}% to ${target_pc}% |`
                 }
               } else {
-                file_adds.push(`|\`${k}\` | ➕ ${source_pc}% |`)
+                body += `|\`${k}\` | ➕ ${source_pc}% |`
               }
             }
             body += "</details>\n"
