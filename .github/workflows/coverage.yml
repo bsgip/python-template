@@ -24,11 +24,9 @@ jobs:
       - name: Coverage (source branch)
         run: |
           coverage run --data-file=.coverage-source -m pytest 
-          {
-            echo 'SOURCE_RAW<<EOF'
-            coverage report --data-file=.coverage-target --omit='tests/**'
-            echo EOF
-          } >> "$GITHUB_ENV"
+          echo 'SOURCE_RAW<<EOF' >> "$GITHUB_ENV"
+          coverage report --data-file=.coverage-target --omit='tests/**' >> "$GITHUB_ENV"
+          echo EOF >> "$GITHUB_ENV"
 
       - name: Checkout
         uses: actions/checkout@v3.1.0
@@ -43,11 +41,9 @@ jobs:
         id: target_cov
         run: |
           coverage run --data-file=.coverage-target -m pytest
-          {
-            echo 'TARGET_RAW<<EOF'
-            coverage report --data-file=.coverage-target --omit='tests/**'
-            echo EOF
-          } >> "$GITHUB_ENV"
+          echo 'TARGET_RAW<<EOF' >> "$GITHUB_ENV"
+          coverage report --data-file=.coverage-target --omit='tests/**' >> "$GITHUB_ENV"
+          echo EOF >> "$GITHUB_ENV"
 
       - uses: actions/github-script@v7
         with:
