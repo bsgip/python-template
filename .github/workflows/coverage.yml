@@ -22,13 +22,12 @@ jobs:
           pip install .[dev,test]
 
       - name: Coverage (source branch)
-        id: source_cov
         run: |
           coverage run --data-file=.coverage-source -m pytest 
           {
-            echo 'SOURCE_RAW<<--EOF--'
+            echo 'SOURCE_RAW<<EOF'
             coverage report --data-file=.coverage-target --omit='tests/**'
-            echo '--EOF--'
+            echo EOF
           } >> "$GITHUB_ENV"
 
       - name: Checkout
@@ -45,9 +44,9 @@ jobs:
         run: |
           coverage run --data-file=.coverage-target -m pytest
           {
-            echo 'TARGET_RAW<<--EOF--'
+            echo 'TARGET_RAW<<EOF'
             coverage report --data-file=.coverage-target --omit='tests/**'
-            echo '--EOF--'
+            echo EOF
           } >> "$GITHUB_ENV"
 
       - uses: actions/github-script@v7
