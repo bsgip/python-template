@@ -67,6 +67,8 @@ jobs:
             }
             const source = split_coverage(SOURCE_RAW)
             const target = split_coverage(TARGET_RAW)
+            const source_total_percent = source["TOTAL"]
+            const target_total_percent = target["TOTAL"]
 
             const file_reductions = []
             for (let [k, target_pc] of Object.entries(target)) {
@@ -81,15 +83,19 @@ jobs:
             const file_adds = []
             for (let [k, source_pc] of Object.entries(source)) {
               if (!(k in target)) {
-                file_adds.push(`|\`${k}\` | Coverage at ${source_pc}% |`)
+                if (source_pc >= target_total_percent) {
+                  file_adds.push(`|\`${k}\` | ✅ Coverage at ${source_pc}% |`)
+                } else {
+                  file_adds.push(`|\`${k}\` | ⚠️ Coverage at ${source_pc}% |`)
+                }
               }
             }
 
             let body = ''
-            if (source["TOTAL"] >= target["TOTAL"]) {
-              body += `✅ Code coverage on \`${GITHUB_HEAD_REF}\` is at ${source["TOTAL"]}% (compared to \`${GITHUB_BASE_REF}\` being at ${target["TOTAL"]}%)\n`
+            if (source_total_percent >= target_total_percent) {
+              body += `✅ Code coverage on \`${GITHUB_HEAD_REF}\` is at ${source_total_percent}% (compared to \`${GITHUB_BASE_REF}\` being at ${target_total_percent}%)\n`
             } else {
-              body += `💔 Code coverage on \`${GITHUB_HEAD_REF}\` has reduced to ${source["TOTAL"]}% (compared to \`${GITHUB_BASE_REF}\` being at ${target["TOTAL"]}%)\n`
+              body += `💔 Code coverage on \`${GITHUB_HEAD_REF}\` has reduced to ${source_total_percent}% (compared to \`${GITHUB_BASE_REF}\` being at ${target_total_percent}%)\n`
             }
 
             if (file_reductions.length > 0) {
@@ -121,7 +127,7 @@ jobs:
                   body += `|\`${k}\` | ✅ ${target_pc}% to ${source_pc}% |\n`
                 }
               } else {
-                body += `|\`${k}\` | ➕ ${source_pc}% |\n`
+                body += `|\`${k}\` | 🆕 ${source_pc}% |\n`
               }
             }
             body += "\n</details>\n"
