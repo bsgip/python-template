@@ -101,15 +101,15 @@ jobs:
 
             if (file_adds.length > 0) {
               body += "\n<details>\n"
-              body += "<summary>Coverage for new files</summary>\n"
+              body += "<summary>##Coverage for new files</summary><p>\n"
               body += "| File | Details |\n"
               body += "| ---- | ------- |\n"
               body += file_adds.join("\n")
-              body += "</details>\n"
+              body += "</p></details>\n"
             }
 
             body += "\n<details>\n"
-            body += "<summary>Full Coverage Report</summary>\n"
+            body += "<summary>##Full Coverage Report</summary><p>\n"
             body += "| File | Details |\n"
             body += "| ---- | ------- |\n"
             for (let [k, source_pc] of Object.entries(source)) {
@@ -124,7 +124,7 @@ jobs:
                 body += `|\`${k}\` | ➕ ${source_pc}% |\n`
               }
             }
-            body += "</details>\n"
+            body += "</p></details>\n"
 
             github.rest.issues.createComment({
               issue_number: context.issue.number,
