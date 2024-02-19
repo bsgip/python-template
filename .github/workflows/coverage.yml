@@ -104,6 +104,8 @@ jobs:
               body += "| File | Details |\n"
               body += "| ---- | ------- |\n"
               body += file_reductions.join("\n")
+            } else {
+              body += "🎉 No files have reduced coverage 🎉\n"
             }
 
             if (file_adds.length > 0) {
