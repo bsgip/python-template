@@ -100,7 +100,7 @@ jobs:
             }
 
             if (file_adds.length > 0) {
-              body += "<details>\n"
+              body += "\n<details>\n"
               body += "<summary>Coverage for new files</summary>\n"
               body += "| File | Details |\n"
               body += "| ---- | ------- |\n"
@@ -108,7 +108,7 @@ jobs:
               body += "</details>\n"
             }
 
-            body += "<details>\n"
+            body += "\n<details>\n"
             body += "<summary>Full Coverage Report</summary>\n"
             body += "| File | Details |\n"
             body += "| ---- | ------- |\n"
