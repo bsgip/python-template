@@ -4,26 +4,40 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   # This run coverage on the target and source branches before comparing
   coverage:
     runs-on: ubuntu-latest
     steps:
+
+      - name: Ensure ISSUE_COMMENT_PAT exists
+        if: env.ISSUE_COMMENT_PAT == ''
+        env:
+          ISSUE_COMMENT_PAT: ${{ secrets.ISSUE_COMMENT_PAT }}
+        run: |
+          echo "Secret ISSUE_COMMENT_PAT is not defined. Create it with permissions to write pull requests."
+          exit 1
+
       - name: Checkout
-        uses: actions/checkout@v3.1.0
+        uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v4.2.0
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install Dependencies
         run: |
-          pip install .[dev,test]
+          sudo apt install -y postgresql
+          pip install --ignore-installed .[dev,test]
 
       - name: Coverage (source branch)
         run: |
-          coverage run --data-file=.coverage-source -m pytest 
+          coverage run --data-file=.coverage-source -m pytest
           {
             echo 'SOURCE_RAW<<EOF'
             coverage report --data-file=.coverage-source --omit='tests/**'
@@ -31,16 +45,16 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Checkout
-        uses: actions/checkout@v3.1.0
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.base_ref }}
 
       - name: Install Dependencies
         run: |
-          pip install .[dev,test]
+          sudo apt install -y postgresql
+          pip install --ignore-installed .[dev,test]
 
       - name: Coverage (target branch)
-        id: target_cov
         run: |
           coverage run --data-file=.coverage-target -m pytest
           {
@@ -50,9 +64,11 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - uses: actions/github-script@v7
+        env: 
+          ISSUE_NUMBER: ${{ github.event.number }}
         with:
           script: |
-            const { SOURCE_RAW, TARGET_RAW, GITHUB_BASE_REF, GITHUB_HEAD_REF } = process.env
+            const { SOURCE_RAW, TARGET_RAW, GITHUB_BASE_REF, GITHUB_HEAD_REF, ISSUE_NUMBER } = process.env
 
             // returns dict keyed by file name with code coverage percent integers
             function split_coverage(raw) {
@@ -136,9 +152,14 @@ jobs:
             }
             body += "\n</details>\n"
 
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: body
-            })
+            const fs = require('fs');
+            fs.mkdirSync("coverage-report-data/");
+            fs.writeFileSync("coverage-report-data/coverage-report.txt", body);
+            fs.writeFileSync("coverage-report-data/issue-number.txt", ISSUE_NUMBER);
+
+      - name: Upload Coverage Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: code-coverage-report
+          path: coverage-report-data/
+          overwrite: true
