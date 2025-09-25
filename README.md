@@ -8,13 +8,14 @@ These are the standard python tools that should be used on any new Python projec
 
 | Name | Configuration file | Purpose | URL |
 | --- | --- | --- | --- |
-| flake8 | setup.cfg |  Linter | https://flake8.pycqa.org/en/latest/ |
+| bandit | pyproject.toml | Checks your code for security issues | https://github.com/PyCQA/bandit |
 | black | pyproject.toml | Formatter | https://github.com/psf/black |
-| isort | setup.cfg | Formats import statements | https://pypi.org/project/isort/ |
-| safety | - | Checks for known security vulnerabilities in imported modules | https://pypi.org/project/safety/ |
 | codespell | - | Spellchecker | https://pypi.org/project/codespell/ |
-| bandit | bandit.yml | Checks your code for security issues | https://github.com/PyCQA/bandit |
-| pytest | pytest.ini | Testing Framework | https://docs.pytest.org/ |
+| coverage | - |  Test coverage metric | https://coverage.readthedocs.io/en
+| flake8 | setup.cfg |  Linter | https://flake8.pycqa.org/en/latest/ |
+| isort | pyproject.toml | Formats import statements | https://pypi.org/project/isort/ |
+| safety | - | Checks for known security vulnerabilities in imported modules | https://pypi.org/project/safety/ |
+| pytest | pytest.ini | Testing framework | https://docs.pytest.org/ |
 
 Some tools have a configuration settings. The table above indicates in which configuration file to look for settings for that tool. For example, the flake8 settings can be found in the `[flake8]` section of setup.cfg. Others can be find in pyproject.toml
 
@@ -37,18 +38,17 @@ If you don't want to use the `src` directory, then you will need to change the f
 | --- | --- |
 | `setup.cfg` | `package_dir` setting under `[options] |
 | `setup.cfg` | `where` setting under `[options.packages.find]` |
+| `pyproject.toml` | `pythonpath` setting under `[tool.pytest.ini_options]` |
 
 If using `mypy` the following `mypy_path` setting under `[mypy]` will also need updating.
 
-## setup.cfg and setup.py
+## `setup.cfg` and `pyproject.toml`
 
-See the discussion here about the merits of [setup.cfg vs setup.py](https://towardsdatascience.com/setuptools-python-571e7d5500f2).
+See the discussion here about the merits of [pyproject.toml vs setup.cfg vs setup.py](https://towardsdatascience.com/setuptools-python-571e7d5500f2).
 
 ## Editors
 
-This template repository contains example configuration files for the two most popular code editors at BSGIP: [pycharm](https://www.jetbrains.com/pycharm/) and [vscode](https://code.visualstudio.com/).
-
-### pycharm
+This template repository contains example configuration files for the most popular code editors at BSGIP: [pycharm](https://www.jetbrains.com/pycharm/), [vscode](https://code.visualstudio.com/) and [neovim](https://neovim.io/).
 
 ### vscode
 
@@ -62,4 +62,10 @@ Settings that you may want to change:
 - Set the python path to your python in your venv with `python.defaultInterpreterPath`.
 - Enable mypy by setting `python.linting.mypyEnabled` to true in settings.json.
 
+### pycharm
+pycharm is currently not used by anyone at BSGIP, and is not currently supported. 
 
+### neovim
+Configurations (or 'distributions') are availabe for neovim. Currently used distributions are:
+- [kickstart](https://github.com/nvim-lua/kickstart.nvim) - [tutorial](https://www.youtube.com/watch?v=m8C0Cq9Uv9o)
+- [lazyvim](https://www.lazyvim.org/) - [tutorial](https://www.youtube.com/watch?v=N93cTbtLCIM)
