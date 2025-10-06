@@ -66,6 +66,6 @@ Settings that you may want to change:
 pycharm is currently not used by anyone at BSGIP, and is not currently supported. 
 
 ### neovim
-Configurations (or 'distributions') are availabe for neovim. Currently used distributions are:
+Configurations (or 'distributions') are available for neovim. Currently used distributions are:
 - [kickstart](https://github.com/nvim-lua/kickstart.nvim) - [tutorial](https://www.youtube.com/watch?v=m8C0Cq9Uv9o)
 - [lazyvim](https://www.lazyvim.org/) - [tutorial](https://www.youtube.com/watch?v=N93cTbtLCIM)
