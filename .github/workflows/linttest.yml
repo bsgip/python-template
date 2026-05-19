@@ -54,6 +54,6 @@ jobs:
         run: uv sync --extra test
 
       - name: Run Pytest
-        run: uv run pytest
+        run: uv run pytest -n auto
 
       

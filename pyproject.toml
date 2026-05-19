@@ -35,7 +35,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = ["bandit", "ty", "ruff", "codespell", "coverage"]
 docs = ["sphinx", "sphinx-click", "sphinx-markdown-builder"]
-test = ["pytest"]
+test = ["pytest", "pytest-xdist"]
 
 [tool.setuptools.package-data]
 "my_app" = ["py.typed"]
