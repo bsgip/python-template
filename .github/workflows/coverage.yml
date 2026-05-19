@@ -30,7 +30,7 @@ jobs:
         run: |
           echo "[run]" > .coveragecfg
           echo "data_file=.coverage-source" >> .coveragecfg
-          uv run pytest -n auto --cov=envoy --cov-config=.coveragecfg .
+          uv run pytest -n auto --cov=my_app --cov-config=.coveragecfg .
 
       - name: Extract Coverage
         id: extract
@@ -70,7 +70,7 @@ jobs:
         run: |
           echo "[run]" > .coveragecfg
           echo "data_file=.coverage-target" >> .coveragecfg
-          uv run pytest -n auto --cov=envoy --cov-config=.coveragecfg .
+          uv run pytest -n auto --cov=my_app --cov-config=.coveragecfg .
 
       - name: Extract Coverage
         id: extract
