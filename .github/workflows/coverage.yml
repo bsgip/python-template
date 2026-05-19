@@ -9,21 +9,14 @@ permissions:
   pull-requests: write
 
 jobs:
-  # This run coverage on the target and source branches before comparing
-  coverage:
+  coverage_source:
     runs-on: ubuntu-latest
+    outputs:
+      source_raw: ${{ steps.extract.outputs.raw }}
     steps:
-
-      - name: Ensure ISSUE_COMMENT_PAT exists
-        if: env.ISSUE_COMMENT_PAT == ''
-        env:
-          ISSUE_COMMENT_PAT: ${{ secrets.ISSUE_COMMENT_PAT }}
-        run: |
-          echo "Secret ISSUE_COMMENT_PAT is not defined. Create it with permissions to write pull requests."
-          exit 1
-
       - name: Checkout
         uses: actions/checkout@v6
+
       - name: Install uv
         uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         with:
@@ -31,40 +24,78 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          sudo apt install -y postgresql
           uv sync --extra dev --extra test
 
       - name: Coverage (source branch)
         run: |
-          uv run coverage run --data-file=.coverage-source -m pytest
-          {
-            echo 'SOURCE_RAW<<EOF'
-            uv run coverage report --data-file=.coverage-source --omit='tests/**'
-            echo EOF
-          } >> "$GITHUB_ENV"
+          echo "[run]" > .coveragecfg
+          echo "data_file=.coverage-source" >> .coveragecfg
+          uv run pytest -n auto --cov=envoy --cov-config=.coveragecfg .
 
-      - name: Checkout
+      - name: Extract Coverage
+        id: extract
+        run: |
+          echo 'raw<<EOF' >> $GITHUB_OUTPUT
+          uv run coverage report --data-file=.coverage-source --omit='tests/**' >> $GITHUB_OUTPUT
+          echo EOF >> $GITHUB_OUTPUT
+          uv run coverage html --data-file=.coverage-source --omit='tests/**'
+
+      - name: Upload Target Coverage HTML Report Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-code-coverage-html
+          path: htmlcov/
+          overwrite: true
+
+  coverage_target:
+    runs-on: ubuntu-latest
+    outputs:
+      target_raw: ${{ steps.extract.outputs.raw }}
+    steps:
+      - name: Checkout (target branch)
         uses: actions/checkout@v6
         with:
           ref: ${{ github.base_ref }}
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+        with:
+          python-version: "3.13"
+
       - name: Install Dependencies
         run: |
-          sudo apt install -y postgresql
           uv sync --extra dev --extra test
 
       - name: Coverage (target branch)
         run: |
-          uv run coverage run --data-file=.coverage-target -m pytest
-          {
-            echo 'TARGET_RAW<<EOF'
-            uv run coverage report --data-file=.coverage-target --omit='tests/**'
-            echo EOF
-          } >> "$GITHUB_ENV"
+          echo "[run]" > .coveragecfg
+          echo "data_file=.coverage-target" >> .coveragecfg
+          uv run pytest -n auto --cov=envoy --cov-config=.coveragecfg .
 
+      - name: Extract Coverage
+        id: extract
+        run: |
+          echo 'raw<<EOF' >> $GITHUB_OUTPUT
+          uv run coverage report --data-file=.coverage-target --omit='tests/**' >> $GITHUB_OUTPUT
+          echo EOF >> $GITHUB_OUTPUT
+          uv run coverage html --data-file=.coverage-target --omit='tests/**'
+
+      - name: Upload Target Coverage HTML Report Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: target-code-coverage-html
+          path: htmlcov/
+          overwrite: true
+
+compare_coverage:
+    runs-on: ubuntu-latest
+    needs: [coverage_source, coverage_target]
+    env:
+      SOURCE_RAW: ${{ needs.coverage_source.outputs.source_raw }}
+      TARGET_RAW: ${{ needs.coverage_target.outputs.target_raw }}
+      ISSUE_NUMBER: ${{ github.event.number }}
+    steps:
       - uses: actions/github-script@v7
-        env: 
-          ISSUE_NUMBER: ${{ github.event.number }}
         with:
           script: |
             const { SOURCE_RAW, TARGET_RAW, GITHUB_BASE_REF, GITHUB_HEAD_REF, ISSUE_NUMBER } = process.env
@@ -157,7 +188,7 @@ jobs:
             fs.writeFileSync("coverage-report-data/issue-number.txt", ISSUE_NUMBER);
 
       - name: Upload Coverage Report Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: code-coverage-report
           path: coverage-report-data/
