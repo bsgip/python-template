@@ -23,43 +23,42 @@ jobs:
           exit 1
 
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/checkout@v6
+      - name: Install uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
       - name: Install Dependencies
         run: |
           sudo apt install -y postgresql
-          pip install --ignore-installed .[dev,test]
+          uv sync --extra dev --extra test
 
       - name: Coverage (source branch)
         run: |
-          coverage run --data-file=.coverage-source -m pytest
+          uv run coverage run --data-file=.coverage-source -m pytest
           {
             echo 'SOURCE_RAW<<EOF'
-            coverage report --data-file=.coverage-source --omit='tests/**'
+            uv run coverage report --data-file=.coverage-source --omit='tests/**'
             echo EOF
           } >> "$GITHUB_ENV"
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: ${{ github.base_ref }}
 
       - name: Install Dependencies
         run: |
           sudo apt install -y postgresql
-          pip install --ignore-installed .[dev,test]
+          uv sync --extra dev --extra test
 
       - name: Coverage (target branch)
         run: |
-          coverage run --data-file=.coverage-target -m pytest
+          uv run coverage run --data-file=.coverage-target -m pytest
           {
             echo 'TARGET_RAW<<EOF'
-            coverage report --data-file=.coverage-target --omit='tests/**'
+            uv run coverage report --data-file=.coverage-target --omit='tests/**'
             echo EOF
           } >> "$GITHUB_ENV"
 
