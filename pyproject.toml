@@ -33,7 +33,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["bandit", "ty", "ruff", "codespell", "coverage"]
+dev = ["bandit", "ty", "ruff", "codespell", "coverage", "pytest-cov"]
 docs = ["sphinx", "sphinx-click", "sphinx-markdown-builder"]
 test = ["pytest", "pytest-xdist"]
 
