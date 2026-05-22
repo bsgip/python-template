@@ -20,7 +20,7 @@ uv run pytest
 # Linters
 uv run ruff check .
 uv run ruff format --check .
-uv run ty --check
+uv run ty check
 uv run bandit -c pyproject.toml -r src/
 ```
 
