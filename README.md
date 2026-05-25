@@ -70,7 +70,7 @@ This template repository contains example configuration files for the most popul
 
 ### vscode
 
-The file `vscode/settings.json` is an example configuration for vscode. To use these setting copy this file to `.vscode/settings,json`
+The file `vscode/settings.json` is an example configuration for vscode. To use these setting copy this file to `.vscode/settings.json`
 
 The main features of this settings file are:
     - Leveraging the uv `.venv` directory as the default for `python.defaultInterpreterPath`
