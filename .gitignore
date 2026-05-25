@@ -165,6 +165,7 @@ cython_debug/
 
 # VS Code
 .vscode
+vscode
 
 # PyCharm
 .idea
