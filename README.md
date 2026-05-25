@@ -73,12 +73,12 @@ This template repository contains example configuration files for the most popul
 The file `vscode/settings.json` is an example configuration for vscode. To use these setting copy this file to `.vscode/settings.json`
 
 The main features of this settings file are:
-    - Leveraging the uv `.venv` directory as the default for `python.defaultInterpreterPath`
-    - Autoformat on save (using the ruff formatter)
+- Leveraging the uv `.venv` directory as the default for `python.defaultInterpreterPath`
+- Autoformat on save (using the ruff formatter)
 
 Consider installing the following extensions:
-    - ruff - https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff
-    - ty - https://marketplace.visualstudio.com/items?itemName=astral-sh.ty
+- ruff - https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff
+- ty - https://marketplace.visualstudio.com/items?itemName=astral-sh.ty
 
 ### pycharm
 pycharm is currently not used by anyone at BSGIP, and is not currently supported. 
