@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  # This will run bandit and produce a security report if there are any failures
+  # This will run ruff, ty and bandit and produce a security report if there are any failures
   linting:
     runs-on: ubuntu-latest
     continue-on-error: true
